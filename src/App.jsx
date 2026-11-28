@@ -1,81 +1,164 @@
-import { Activity, FileText, Pill, ShieldCheck, Sparkles } from 'lucide-react'
+import { useState } from 'react';
+import DisclaimerBanner from './components/DisclaimerBanner';
+import Header from './components/Header';
+import UploadZone from './components/UploadZone';
+import SafetyAlert from './components/SafetyAlert';
+import MedCard from './components/MedCard';
+import {
+  Activity,
+  AlertTriangle,
+  CheckCircle,
+  FileSearch,
+  Sparkles,
+  ShieldAlert,
+  ArrowRight,
+  Info
+} from 'lucide-react';
 
 export default function App() {
+  const [analysisResult, setAnalysisResult] = useState(null);
+  const [isFallbackMode, setIsFallbackMode] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [currentImage, setCurrentImage] = useState(null);
+  const [selectedSampleId, setSelectedSampleId] = useState(null);
+
+  const handleAnalysisStart = () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    setAnalysisResult(null);
+    setIsFallbackMode(false);
+  };
+
+  const handleAnalysisSuccess = (result, fallback = false) => {
+    setIsLoading(false);
+    setAnalysisResult(result);
+    setIsFallbackMode(fallback);
+    setErrorMessage(null);
+
+    // Smooth scroll down to results section
+    setTimeout(() => {
+      const resultsEl = document.getElementById('clinical-results');
+      if (resultsEl) {
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 150);
+  };
+
+  const handleAnalysisError = (err) => {
+    setIsLoading(false);
+    setErrorMessage(err);
+  };
+
+  const handleReset = () => {
+    setAnalysisResult(null);
+    setCurrentImage(null);
+    setSelectedSampleId(null);
+    setErrorMessage(null);
+    setIsFallbackMode(false);
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Header */}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-sm">
-              <Activity className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xl font-bold text-slate-900 tracking-tight">MedLens<span className="text-emerald-600">.pk</span></span>
-              <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
-                AI Health Decoder
-              </span>
-            </div>
+    <div className="min-h-screen bg-[#090D16] text-[#F8FAFC] flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+      {/* 1. Top Medical Disclaimer Banner */}
+      <DisclaimerBanner />
+
+      {/* 2. Main Navigation Header */}
+      <Header />
+
+      {/* 3. Hero & Main Workflow Content */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+        {/* Hero Section */}
+        <div className="text-center max-w-3xl mx-auto space-y-3 pt-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Multimodal Clinical Pharmacist AI for Pakistan</span>
           </div>
-          <div className="flex items-center space-x-2 text-xs text-slate-500">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
-            <span>Powered by Gemini 2.5 Flash</span>
-          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+            Decode Prescriptions, Lab Reports &{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">
+              Drug Interactions
+            </span>
+          </h1>
+
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl mx-auto">
+            Deciphers handwritten doctor slips, provides Roman Urdu patient guidance, computes visual morning/night pill schedules, and recommends affordable Pakistani generic medicines.
+          </p>
         </div>
-      </header>
 
-      {/* Hero Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-12 flex flex-col items-center justify-center text-center">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium mb-6 border border-emerald-200">
-          <ShieldCheck className="w-4 h-4" />
-          <span>GDGoC Problem to Product 2026</span>
-        </div>
+        {/* Upload Zone & 1-Click Preset Cards */}
+        <UploadZone
+          onAnalysisStart={handleAnalysisStart}
+          onAnalysisSuccess={handleAnalysisSuccess}
+          onAnalysisError={handleAnalysisError}
+          isLoading={isLoading}
+          currentImage={currentImage}
+          setCurrentImage={setCurrentImage}
+          selectedSampleId={selectedSampleId}
+          setSelectedSampleId={setSelectedSampleId}
+        />
 
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl">
-          Decode Medical Prescriptions & Lab Reports with Precision
-        </h1>
-        <p className="mt-4 text-lg text-slate-600 max-w-2xl">
-          Multimodal AI prescription, lab report, and drug-interaction decoder tailored for patients across Pakistan.
-        </p>
-
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 w-full max-w-4xl text-left">
-          <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-            <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-              <FileText className="w-5 h-5" />
+        {/* Error Display Card */}
+        {errorMessage && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-rose-300 flex items-start space-x-3 shadow-lg">
+            <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm space-y-1">
+              <h4 className="font-bold text-white">Document Analysis Notice</h4>
+              <p>{errorMessage}</p>
+              <p className="text-xs text-rose-300/80 pt-1">
+                Tip: You can click any of the <strong>3 Sample Document Presets</strong> above for an instant, complete clinical verification test!
+              </p>
             </div>
-            <h2 className="text-lg font-semibold text-slate-900">Prescription OCR</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Accurately transcribe handwritten and printed doctor prescriptions in Urdu and English.
-            </p>
           </div>
+        )}
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-            <div className="w-10 h-10 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
-              <Activity className="w-5 h-5" />
-            </div>
-            <h2 className="text-lg font-semibold text-slate-900">Lab Report Analysis</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Break down complex clinical biomarkers and lab results into understandable health insights.
-            </p>
-          </div>
+        {/* Clinical Results Section */}
+        {analysisResult && (
+          <section id="clinical-results" className="space-y-6 pt-4 scroll-mt-24">
+            {/* Status bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#0f172a]/90 border border-slate-800 backdrop-blur-sm">
+              <div className="flex items-center space-x-2">
+                <CheckCircle className="w-5 h-5 text-emerald-400" />
+                <span className="text-sm font-bold text-white">
+                  Document Decoded: {analysisResult.documentType || 'Prescription Slip'}
+                </span>
+                {isFallbackMode && (
+                  <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                    Judge Verification Preset
+                  </span>
+                )}
+              </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-            <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
-              <Pill className="w-5 h-5" />
+              <button
+                onClick={handleReset}
+                className="text-xs text-slate-400 hover:text-white underline cursor-pointer self-start sm:self-auto"
+              >
+                Scan Another Document
+              </button>
             </div>
-            <h2 className="text-lg font-semibold text-slate-900">Drug Interactions</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Cross-check active ingredients and generic medicines available in Pakistan to ensure safety.
-            </p>
-          </div>
-        </div>
+
+            {/* Safety & Audio Header (English & Roman Urdu summaries, Web Speech API player, and interaction alerts) */}
+            <SafetyAlert data={analysisResult} />
+
+            {/* Visual Medicine & Lab Cards */}
+            <MedCard data={analysisResult} />
+          </section>
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-        MedLens PK &copy; 2026. Built with React, Vite, Tailwind CSS & Gemini 2.5 Flash.
+      {/* 4. Clinical Footer */}
+      <footer className="border-t border-slate-800/80 bg-[#060910] py-8 text-center text-xs text-slate-500 space-y-2 mt-12">
+        <div className="flex items-center justify-center space-x-2 text-slate-400">
+          <Activity className="w-4 h-4 text-emerald-400" />
+          <span className="font-semibold text-slate-300">MedLens PK</span>
+          <span>•</span>
+          <span>GDGoC COMSATS Lahore Problem to Product 2026</span>
+        </div>
+        <p className="max-w-xl mx-auto px-4 text-slate-500">
+          Designed for clinical decision support in Pakistan. All pharmaceutical salt cross-referencing and Roman Urdu translations are informational.
+        </p>
       </footer>
     </div>
-  )
+  );
 }
