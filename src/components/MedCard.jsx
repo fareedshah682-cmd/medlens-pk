@@ -93,7 +93,7 @@ export default function MedCard({ data }) {
                     >
                       <Sun className={`w-4 h-4 mb-1 ${med.morning ? 'text-amber-400' : 'text-slate-600'}`} />
                       <span className="text-[11px] font-bold">Subah</span>
-                      <span className="text-[9px] uppercase font-mono">
+                      <span className="text-[9px] uppercase font-mono tabular-nums">
                         {med.morning ? '1 Dose' : '—'}
                       </span>
                     </div>
@@ -108,7 +108,7 @@ export default function MedCard({ data }) {
                     >
                       <Sunset className={`w-4 h-4 mb-1 ${med.afternoon ? 'text-orange-400' : 'text-slate-600'}`} />
                       <span className="text-[11px] font-bold">Dopahar</span>
-                      <span className="text-[9px] uppercase font-mono">
+                      <span className="text-[9px] uppercase font-mono tabular-nums">
                         {med.afternoon ? '1 Dose' : '—'}
                       </span>
                     </div>
@@ -123,7 +123,7 @@ export default function MedCard({ data }) {
                     >
                       <Moon className={`w-4 h-4 mb-1 ${med.night ? 'text-indigo-400' : 'text-slate-600'}`} />
                       <span className="text-[11px] font-bold">Raat</span>
-                      <span className="text-[9px] uppercase font-mono">
+                      <span className="text-[9px] uppercase font-mono tabular-nums">
                         {med.night ? '1 Dose' : '—'}
                       </span>
                     </div>
@@ -133,14 +133,14 @@ export default function MedCard({ data }) {
                 {/* Meal Instruction & Duration */}
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   {/* Food Instruction Badge */}
-                  <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-teal-950/40 border border-teal-500/30 text-teal-300">
+                  <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-teal-950/40 border border-teal-500/30 text-teal-300 font-medium">
                     <Utensils className="w-3.5 h-3.5 text-teal-400" />
                     <span>{med.foodInstruction || 'Baad-az-taam (After meals)'}</span>
                   </div>
 
                   {/* Duration Badge */}
                   {med.duration && (
-                    <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                    <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono tabular-nums text-xs">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
                       <span>{med.duration}</span>
                     </div>
@@ -156,7 +156,7 @@ export default function MedCard({ data }) {
                         <span className="font-bold text-emerald-300 block">
                           Affordable Pakistani Generic Alternative:
                         </span>
-                        <span className="text-slate-200 mt-0.5 block leading-relaxed">
+                        <span className="text-slate-200 mt-0.5 block leading-relaxed font-mono tabular-nums text-[11px] sm:text-xs">
                           {med.pakistaniGenericAlternative}
                         </span>
                       </div>
@@ -201,7 +201,7 @@ export default function MedCard({ data }) {
                       <h4 className="text-base font-bold text-white">
                         {lab.testName}
                       </h4>
-                      <p className="text-xs font-mono font-semibold text-slate-300 mt-0.5">
+                      <p className="text-xs font-mono tabular-nums font-semibold text-slate-300 mt-0.5">
                         Value: {lab.value}
                       </p>
                     </div>

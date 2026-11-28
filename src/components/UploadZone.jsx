@@ -166,12 +166,15 @@ export default function UploadZone({
     <div className="space-y-6">
       {/* SECTION 1: 1-Click Sample Presets */}
       <div>
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center space-x-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div className="flex items-center space-x-2.5">
             <Zap className="w-4 h-4 text-emerald-400" />
-            <h2 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">
-              1-Click Sample Presets (Instant Judge Testing)
+            <h2 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider font-heading">
+              Try Sample Clinical Documents
             </h2>
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              Instant Demo
+            </span>
           </div>
           <span className="text-xs text-slate-400">
             Generates realistic Pakistani medical documents on the fly
@@ -186,39 +189,47 @@ export default function UploadZone({
                 key={sample.id}
                 onClick={() => handleSelectSample(sample)}
                 disabled={isLoading}
-                className={`relative text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
+                className={`group relative text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-950/30 ${
                   isSelected
-                    ? 'bg-emerald-950/40 border-emerald-500 ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-950/50'
-                    : 'bg-[#0f172a]/70 hover:bg-[#131d31] border-slate-800 hover:border-slate-700'
+                    ? 'bg-emerald-950/40 border-emerald-500 ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-950/50 -translate-y-0.5'
+                    : 'bg-[#0f172a]/70 hover:bg-[#131d31] border-slate-800'
                 } ${isLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
               >
-                {/* Top Badge */}
-                <div className="flex items-center justify-between mb-2">
-                  <span
-                    className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
-                      sample.badgeColor === 'rose'
-                        ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                        : sample.badgeColor === 'amber'
-                        ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                        : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                    }`}
-                  >
-                    {sample.tag}
-                  </span>
-                  <span className="text-[11px] font-mono text-slate-500">
-                    {sample.category}
-                  </span>
+                <div>
+                  {/* Top Badge */}
+                  <div className="flex items-center justify-between mb-2">
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wide ${
+                        sample.badgeColor === 'rose'
+                          ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                          : sample.badgeColor === 'amber'
+                          ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                          : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                      }`}
+                    >
+                      {sample.tag}
+                    </span>
+                    <span className="text-[11px] font-mono tabular-nums text-slate-500">
+                      {sample.category}
+                    </span>
+                  </div>
+
+                  <h3 className="text-sm font-bold text-slate-100 group-hover:text-emerald-300 transition-colors font-heading">
+                    {sample.title}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">
+                    {sample.subtitle}
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                    {sample.description}
+                  </p>
                 </div>
 
-                <h3 className="text-sm font-bold text-slate-100 group-hover:text-emerald-300">
-                  {sample.title}
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">
-                  {sample.subtitle}
-                </p>
-                <p className="text-[11px] text-slate-500 mt-2 line-clamp-2 leading-relaxed">
-                  {sample.description}
-                </p>
+                {/* Click to Analyze prompt */}
+                <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-semibold text-emerald-400 group-hover:text-emerald-300 transition-colors">
+                  <span>Click to Analyze</span>
+                  <span className="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                </div>
 
                 {isSelected && (
                   <div className="absolute top-3 right-3 text-emerald-400">
@@ -236,7 +247,7 @@ export default function UploadZone({
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <Upload className="w-4 h-4 text-emerald-400" />
-            <h2 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider font-heading">
               Or Upload Patient Prescription / Lab Report
             </h2>
           </div>
@@ -250,10 +261,10 @@ export default function UploadZone({
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`relative border-2 border-dashed rounded-xl p-6 sm:p-8 text-center transition-all duration-200 ${
+          className={`relative border-2 border-dashed rounded-2xl p-6 sm:p-7 text-center transition-all duration-300 group ${
             isDragOver
-              ? 'border-emerald-400 bg-emerald-950/20 scale-[0.99]'
-              : 'border-slate-700/80 hover:border-slate-600 bg-[#090D16]/50'
+              ? 'border-emerald-400 bg-emerald-950/30 scale-[0.99] shadow-2xl shadow-emerald-900/30 ring-2 ring-emerald-500/40'
+              : 'border-slate-700/70 hover:border-emerald-500/50 bg-[#090D16]/50 hover:bg-[#0c1524]/60 hover:shadow-xl hover:shadow-emerald-950/20'
           }`}
         >
           {/* Hidden inputs */}
