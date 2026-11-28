@@ -1,4 +1,46 @@
 import { GoogleGenAI, Type } from '@google/genai';
+import fs from 'fs';
+import path from 'path';
+
+// Helper to reliably resolve GEMINI_API_KEY from environment, request, or local .env
+function getApiKey(req, body) {
+  if (req?.headers?.['x-gemini-api-key']) {
+    return req.headers['x-gemini-api-key'].trim();
+  }
+  if (body?.apiKey && typeof body.apiKey === 'string') {
+    return body.apiKey.trim();
+  }
+  if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim()) {
+    return process.env.GEMINI_API_KEY.trim();
+  }
+  if (process.env.VITE_GEMINI_API_KEY && process.env.VITE_GEMINI_API_KEY.trim()) {
+    return process.env.VITE_GEMINI_API_KEY.trim();
+  }
+
+  // Attempt reading from .env.local or .env in project root
+  const candidateFiles = ['.env.local', '.env', '../.env.local', '../.env'];
+  for (const rel of candidateFiles) {
+    try {
+      const full = path.resolve(process.cwd(), rel);
+      if (fs.existsSync(full)) {
+        const text = fs.readFileSync(full, 'utf8').trim();
+        const m = text.match(/GEMINI_API_KEY\s*=\s*([^\r\n]+)/);
+        if (m && m[1]) {
+          const val = m[1].trim().replace(/^["']|["']$/g, '');
+          if (val) return val;
+        }
+        // If user accidentally pasted the raw key without variable name
+        if (text && !text.includes('\n') && (text.startsWith('AQ.') || text.startsWith('AIza'))) {
+          return text.trim();
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  return null;
+}
 
 // Exact JSON schema for Gemini structured output
 const responseSchema = {
@@ -190,37 +232,62 @@ export default async function handler(req, res) {
     }
 
     // Ensure GEMINI_API_KEY is available
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = getApiKey(req, body);
     if (!apiKey) {
       return res.status(500).json({
-        error: 'Server configuration error: GEMINI_API_KEY is not configured.',
+        error: 'Server configuration error: GEMINI_API_KEY is not configured in .env.local or environment.',
       });
     }
 
     // Initialize Google Gen AI client
     const ai = new GoogleGenAI({ apiKey });
 
-    // Call Gemini 4 Hydrogen
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: [
-        {
-          inlineData: {
-            data: cleanBase64,
-            mimeType: mimeType.trim().toLowerCase(),
+    // Call Gemini 4 Hydrogen (with fallback to gemini-2.5-flash if needed)
+    let response;
+    try {
+      response = await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: [
+          {
+            inlineData: {
+              data: cleanBase64,
+              mimeType: mimeType.trim().toLowerCase(),
+            },
           },
+          {
+            text: 'Analyze this Pakistani medical document (prescription or diagnostic lab report). Extract all clinical details adhering strictly to the system instruction and schema.',
+          },
+        ],
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          responseMimeType: 'application/json',
+          responseSchema: responseSchema,
+          temperature: 0.1,
         },
-        {
-          text: 'Analyze this Pakistani medical document (prescription or diagnostic lab report). Extract all clinical details adhering strictly to the system instruction and schema.',
+      });
+    } catch (primaryModelErr) {
+      console.warn('gemini-4-hydrogen model failed, attempting gemini-2.5-flash:', primaryModelErr.message);
+      response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: [
+          {
+            inlineData: {
+              data: cleanBase64,
+              mimeType: mimeType.trim().toLowerCase(),
+            },
+          },
+          {
+            text: 'Analyze this Pakistani medical document (prescription or diagnostic lab report). Extract all clinical details adhering strictly to the system instruction and schema.',
+          },
+        ],
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          responseMimeType: 'application/json',
+          responseSchema: responseSchema,
+          temperature: 0.1,
         },
-      ],
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-        responseMimeType: 'application/json',
-        responseSchema: responseSchema,
-        temperature: 0.1,
-      },
-    });
+      });
+    }
 
     let rawText = response.text;
     if (!rawText) {

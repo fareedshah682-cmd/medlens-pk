@@ -36,15 +36,22 @@ export default function UploadZone({
     setLoadingStep('Decoding document via Gemini 4 Hydrogen...');
 
     try {
-      // Step 1: Call /api/analyze
+      // Step 1: Retrieve stored client API key if any
+      const savedKey = typeof window !== 'undefined' ? (localStorage.getItem('medlens_gemini_api_key') || '') : '';
+      const headers = {
+        'Content-Type': 'application/json',
+      };
+      if (savedKey) {
+        headers['x-gemini-api-key'] = savedKey;
+      }
+
       const response = await fetch('/api/analyze', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify({
           imageBase64: base64,
           mimeType: mimeType || 'image/jpeg',
+          apiKey: savedKey || undefined,
         }),
       });
 

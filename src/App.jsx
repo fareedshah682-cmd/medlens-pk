@@ -22,6 +22,7 @@ export default function App() {
   const [errorMessage, setErrorMessage] = useState(null);
   const [currentImage, setCurrentImage] = useState(null);
   const [selectedSampleId, setSelectedSampleId] = useState(null);
+  const [apiKeyInput, setApiKeyInput] = useState('');
 
   const handleAnalysisStart = () => {
     setIsLoading(true);
@@ -103,11 +104,40 @@ export default function App() {
         {errorMessage && (
           <div className="p-4 sm:p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-rose-300 flex items-start space-x-3 shadow-lg">
             <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm space-y-1">
+            <div className="text-xs sm:text-sm space-y-2 flex-1">
               <h4 className="font-bold text-white">Document Analysis Notice</h4>
               <p>{errorMessage}</p>
+
+              {errorMessage.includes('GEMINI_API_KEY') && (
+                <div className="pt-2">
+                  <p className="text-xs text-slate-300 mb-1.5 font-medium">
+                    You can paste your Gemini API key below to save it in browser storage:
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 max-w-lg">
+                    <input
+                      type="password"
+                      placeholder="Paste Gemini API Key (e.g. AQ... or AIza...)"
+                      value={apiKeyInput}
+                      onChange={(e) => setApiKeyInput(e.target.value)}
+                      className="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    />
+                    <button
+                      onClick={() => {
+                        if (apiKeyInput.trim()) {
+                          localStorage.setItem('medlens_gemini_api_key', apiKeyInput.trim());
+                          setErrorMessage(null);
+                        }
+                      }}
+                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer transition-colors"
+                    >
+                      Save Key
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <p className="text-xs text-rose-300/80 pt-1">
-                Tip: You can click any of the <strong>3 Sample Document Presets</strong> above for an instant, complete clinical verification test!
+                Tip: You can also click any of the <strong>3 Sample Document Presets</strong> above for an instant clinical verification test!
               </p>
             </div>
           </div>
