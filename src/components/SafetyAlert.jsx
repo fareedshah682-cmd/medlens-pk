@@ -134,7 +134,7 @@ export default function SafetyAlert({ data }) {
       )}
 
       {/* 2. SUMMARY & AUDIO HEADER CARD */}
-      <div className="bg-[#0f172a]/90 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur-md">
+      <div className="bg-[#0C1220]/90 border border-slate-800/80 rounded-2xl p-5 shadow-xl backdrop-blur-md">
         {/* Header with Language Tabs & Audio Button */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div className="flex items-center space-x-3">

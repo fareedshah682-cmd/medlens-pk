@@ -189,10 +189,10 @@ export default function UploadZone({
                 key={sample.id}
                 onClick={() => handleSelectSample(sample)}
                 disabled={isLoading}
-                className={`group relative text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-950/30 ${
+                className={`group relative text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-950/30 glow-hover ${
                   isSelected
                     ? 'bg-emerald-950/40 border-emerald-500 ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-950/50 -translate-y-0.5'
-                    : 'bg-[#0f172a]/70 hover:bg-[#131d31] border-slate-800'
+                    : 'bg-[#0C1220]/80 hover:bg-[#11192c] border-slate-800/80'
                 } ${isLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
               >
                 <div>
@@ -243,7 +243,7 @@ export default function UploadZone({
       </div>
 
       {/* SECTION 2: Drag & Drop / Mobile Camera Upload Zone */}
-      <div className="bg-[#0f172a]/80 border border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
+      <div className="bg-[#0C1220]/80 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm shadow-xl shadow-black/20">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <Upload className="w-4 h-4 text-emerald-400" />

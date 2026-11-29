@@ -48,7 +48,7 @@ export default function MedCard({ data }) {
             {medicines.map((med, idx) => (
               <div
                 key={idx}
-                className="bg-[#0f172a]/80 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-5 shadow-lg transition-all duration-200 flex flex-col justify-between space-y-4 backdrop-blur-sm"
+                className="bg-[#0C1220]/90 border border-slate-800/80 hover:border-emerald-500/30 rounded-2xl p-5 shadow-lg transition-all duration-200 flex flex-col justify-between space-y-4 backdrop-blur-sm"
               >
                 {/* Card Top: Brand Name, Active Salt & Purpose */}
                 <div className="space-y-2">
