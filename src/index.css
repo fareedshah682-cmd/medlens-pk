@@ -13,8 +13,8 @@
   }
 
   body {
-    background-color: #060910;
-    color: #F8FAFC;
+    background-color: #F8FAFC;
+    color: #0F172A;
     min-height: 100vh;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -35,13 +35,13 @@
   }
 }
 
-/* ═══════ Custom Scrollbar ═══════ */
+/* ═══════ Custom Sleek Light Scrollbar ═══════ */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #334155; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
-/* ═══════ Infinite Scrolling Ticker Banner ═══════ */
+/* ═══════ Infinite Scrolling Ticker Banners ═══════ */
 @keyframes ticker-scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -64,23 +64,23 @@
 }
 .ticker-track-reverse:hover { animation-play-state: paused; }
 
-/* ═══════ Gradient Mesh Background ═══════ */
+/* ═══════ Soft Light Mesh Background Orbs ═══════ */
 @keyframes mesh-float {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  25% { transform: translate(30px, -40px) scale(1.1); opacity: 0.6; }
-  50% { transform: translate(-20px, 20px) scale(0.9); opacity: 0.35; }
-  75% { transform: translate(10px, -10px) scale(1.05); opacity: 0.5; }
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+  25% { transform: translate(25px, -30px) scale(1.08); opacity: 0.65; }
+  50% { transform: translate(-15px, 20px) scale(0.95); opacity: 0.4; }
+  75% { transform: translate(10px, -10px) scale(1.04); opacity: 0.55; }
 }
 .mesh-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
+  filter: blur(95px);
   pointer-events: none;
-  animation: mesh-float 15s ease-in-out infinite;
+  animation: mesh-float 16s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
-/* ═══════ Hero Text Shimmer ═══════ */
+/* ═══════ Hero Text Shimmer (Blue + Baby Pink) ═══════ */
 @keyframes shimmer {
   0% { background-position: -200% center; }
   100% { background-position: 200% center; }
@@ -88,22 +88,41 @@
 .text-shimmer {
   background: linear-gradient(
     90deg,
-    #34d399 0%,
-    #5eead4 25%,
-    #fbbf24 50%,
-    #5eead4 75%,
-    #34d399 100%
+    #1D4ED8 0%,
+    #3B82F6 25%,
+    #EC4899 50%,
+    #3B82F6 75%,
+    #1D4ED8 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shimmer 4s ease-in-out infinite;
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+/* ═══════ Animated Rotating Hero Word ═══════ */
+@keyframes word-enter {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(4px); }
+  15%, 85% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.98); filter: blur(4px); }
+}
+.animate-word-cycle {
+  animation: word-enter 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ═══════ Gentle Hero Image Float ═══════ */
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
 }
 
 /* ═══════ Floating Fade-In ═══════ */
 @keyframes fade-in-up {
-  0% { opacity: 0; transform: translateY(24px); }
+  0% { opacity: 0; transform: translateY(20px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in-up {
@@ -115,36 +134,36 @@
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
 
-/* ═══════ Glow Pulse for Cards ═══════ */
+/* ═══════ Soft Blue-Pink Glow Hover ═══════ */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-  50% { box-shadow: 0 0 24px 4px rgba(52, 211, 153, 0.12); }
+  0%, 100% { box-shadow: 0 4px 16px -4px rgba(37, 99, 235, 0.08); }
+  50% { box-shadow: 0 10px 28px -4px rgba(236, 72, 153, 0.16), 0 4px 16px -4px rgba(37, 99, 235, 0.16); }
 }
 .glow-hover:hover {
-  animation: glow-pulse 2s ease-in-out infinite;
+  animation: glow-pulse 2.2s ease-in-out infinite;
 }
 
-/* ═══════ Grid Dot Pattern ═══════ */
+/* ═══════ Light Grid Dot Pattern ═══════ */
 .dot-pattern {
-  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* ═══════ Stat Counter Gradient Line ═══════ */
+/* ═══════ Animated Gradient Divider Line ═══════ */
 @keyframes gradient-line {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
 }
 .gradient-line-animated {
   height: 2px;
-  background: linear-gradient(90deg, transparent, #10b981, #14b8a6, #f59e0b, #10b981, transparent);
+  background: linear-gradient(90deg, transparent, #3B82F6, #EC4899, #6366F1, #3B82F6, transparent);
   background-size: 200% auto;
-  animation: gradient-line 3s linear infinite;
+  animation: gradient-line 4s linear infinite;
 }
 
-/* ═══════ Chat Markdown Styles ═══════ */
-.chat-markdown strong { color: #a7f3d0; font-weight: 600; }
-.chat-markdown em { color: #94a3b8; }
+/* ═══════ Chat Markdown Styles (Light) ═══════ */
+.chat-markdown strong { color: #1E40AF; font-weight: 600; }
+.chat-markdown em { color: #475569; }
 .chat-markdown ul, .chat-markdown ol { margin-left: 0; }
-.chat-markdown li { color: #e2e8f0; }
+.chat-markdown li { color: #1E293B; }
 .chat-markdown p:last-child { margin-bottom: 0; }
