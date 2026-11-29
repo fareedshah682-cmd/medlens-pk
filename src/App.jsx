@@ -4,6 +4,7 @@ import Header from './components/Header';
 import UploadZone from './components/UploadZone';
 import SafetyAlert from './components/SafetyAlert';
 import MedCard from './components/MedCard';
+import ChatBar from './components/ChatBar';
 import {
   Activity,
   AlertTriangle,
@@ -224,6 +225,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {/* 5. Floating Clinical Pharmacist AI Chatbot */}
+      <ChatBar analysisResult={analysisResult} />
     </div>
   );
 }
